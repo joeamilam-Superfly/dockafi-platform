@@ -1,6 +1,8 @@
 'use strict';
 
 const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
 const { addMonths, warningSlot } = require('../netlify/functions/_coverage');
 const { mailerConfigured, mailerSetupMessage } = require('../netlify/functions/_email');
 
@@ -22,5 +24,12 @@ if (!process.env.RESEND_API_KEY && !process.env.SMTP_HOST) {
   assert.strictEqual(mailerConfigured(), null);
   assert.match(mailerSetupMessage(), /RESEND_API_KEY/);
 }
+
+const ordersUi = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+assert.match(ordersUi, /'dock-builder':/);
+assert.match(ordersUi, />Dock Builder</);
+assert.match(ordersUi, /'aquaease':/);
+assert.match(ordersUi, /companyFromNotes/);
+assert.match(ordersUi, /df-label">Company/);
 
 console.log('portal rules ok');
